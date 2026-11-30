@@ -79,6 +79,8 @@ function SectionIntro({ eyebrow, title, highlight, body }) {
 }
 
 function ProjectCard({ project }) {
+  const hasDemo = typeof project.demo === "string" && project.demo.trim().length > 0;
+
   return (
     <article className="project-card">
       <div className="project-card-body">
@@ -87,7 +89,10 @@ function ProjectCard({ project }) {
         <p>{project.desc}</p>
         {project.details?.length > 0 && <ul className="project-detail-list">{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
         <div className="project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
-        {project.demo && <a className="project-demo-link" href={project.demo} target="_blank" rel="noreferrer">OPEN LIVE DEMO</a>}      </div>
+        {hasDemo ? (
+          <a className="project-demo-link" href={project.demo} target="_blank" rel="noreferrer">OPEN LIVE DEMO</a>
+        ) : null}
+      </div>
     </article>
   );
 }
@@ -157,7 +162,7 @@ function SkillsContent() {
 function EducationContent() {
   return <div className="content-page education-page">
     <SectionIntro eyebrow="EDUCATION / 06" title="the academic" highlight="lore" body="My BCA and analytics diplomas have built my base in programming, databases, and working with data. The results here reflect the effort I’ve put into that foundation." />
-    <div className="education-stack"><p className="eyebrow">EDUCATION</p>{education.map((school) => <div key={school.school} className="school-block"><h3>{school.school}</h3>{school.items.map((item) => <div className="education-line" key={item.name}><span>{item.name}<small>{item.description}</small></span><strong>{item.meta}</strong></div>)}</div>)}
+    <div className="education-stack"><p className="eyebrow">EDUCATION</p>{education.map((school) => <div key={school.school} className="school-block"><h3>{school.school}</h3>{school.items.map((item) => <div className="education-line" key={item.name}><span>{item.name}<small>{item.description}</small></span><strong>{item.meta}</strong></div>)})}
       <p className="eyebrow certification-eyebrow">CERTIFICATIONS & TRAINING</p><ul className="cert-list">{certifications.map((cert) => <li key={cert}>{cert}</li>)}</ul>
     </div>
   </div>;
