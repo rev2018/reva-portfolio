@@ -99,6 +99,17 @@ export const experience = [
 
 export const projects = [
   {
+    title: "RIFT",
+    desc: "A data-driven security framework for identifying potentially malicious participants in federated AI/ML systems and reducing the impact of compromised training data.",
+    details: [
+      "Designed a data-processing workflow to analyse participant behaviour, reputation signals, and contribution patterns across distributed model-training environments.",
+      "Built reputation-based checks and aggregation strategies to identify suspicious contributions before they can disproportionately influence the final model.",
+      "Focused on data integrity and pipeline-level validation to study how malicious or unreliable training inputs can propagate through distributed ML workflows and degrade model performance."
+    ],
+    tech: ["Python", "Streamlit", "Machine Learning", "Federated Learning", "Data Processing"],
+    eyebrow: "ML SECURITY / DATA INTEGRITY"
+  },
+  {
     title: "Underground One",
     desc: "A geospatial planning tool for spotting excavation schedule conflicts and comparing coordinated versus independent utility work across 15 Rajasthan cities.",
     details: [
