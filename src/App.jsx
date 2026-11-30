@@ -87,8 +87,7 @@ function ProjectCard({ project }) {
         <p>{project.desc}</p>
         {project.details?.length > 0 && <ul className="project-detail-list">{project.details.map((detail) => <li key={detail}>{detail}</li>)}</ul>}
         <div className="project-tags">{project.tech.map((tech) => <span key={tech}>{tech}</span>)}</div>
-        <a className="project-demo-link" href={project.demo} target="_blank" rel="noreferrer">OPEN LIVE DEMO</a>
-      </div>
+        {project.demo && <a className="project-demo-link" href={project.demo} target="_blank" rel="noreferrer">OPEN LIVE DEMO</a>}      </div>
     </article>
   );
 }
