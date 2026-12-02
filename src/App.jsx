@@ -160,25 +160,46 @@ function SkillsContent() {
 }
 
 function EducationContent() {
-  return <div className="content-page education-page">
-    <SectionIntro eyebrow="EDUCATION / 06" title="the academic" highlight="lore" body="My BCA and analytics diplomas have built my base in programming, databases, and working with data. The results here reflect the effort I’ve put into that foundation." />
-    <div className="education-stack">
-      <p className="eyebrow">EDUCATION</p>
-      {education.map((school) => (
-        <div key={school.school} className="school-block">
-          <h3>{school.school}</h3>
-          {school.items.map((item) => (
-            <div className="education-line" key={item.name}>
-              <span>{item.name}<small>{item.description}</small></span>
-              <strong>{item.meta}</strong>
-            </div>
+  return (
+    <div className="content-page education-page">
+      <SectionIntro
+        eyebrow="EDUCATION / 06"
+        title="the academic"
+        highlight="lore"
+        body="My BCA and analytics diplomas have built my base in programming, databases, and working with data. The results here reflect the effort I’ve put into that foundation."
+      />
+
+      <div className="education-stack">
+        <p className="eyebrow">EDUCATION</p>
+
+        {education.map((school) => (
+          <div key={school.school} className="school-block">
+            <h3>{school.school}</h3>
+
+            {school.items.map((item) => (
+              <div className="education-line" key={item.name}>
+                <span>
+                  {item.name}
+                  <small>{item.description}</small>
+                </span>
+                <strong>{item.meta}</strong>
+              </div>
+            ))}
+          </div>
+        ))}
+
+        <p className="eyebrow certification-eyebrow">
+          CERTIFICATIONS & TRAINING
+        </p>
+
+        <ul className="cert-list">
+          {certifications.map((cert) => (
+            <li key={cert}>{cert}</li>
           ))}
-        </div>
-      )}
-      <p className="eyebrow certification-eyebrow">CERTIFICATIONS & TRAINING</p>
-      <ul className="cert-list">{certifications.map((cert) => <li key={cert}>{cert}</li>)}</ul>
+        </ul>
+      </div>
     </div>
-  </div>;
+  );
 }
 
 function ImpactContent() {
