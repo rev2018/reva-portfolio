@@ -353,7 +353,7 @@ function App() {
         <div className="hero-copy">
           
           <h1 id="hero-title">Hey, I'm <span>Reva</span></h1>
-          <p>I like figuring out what happens between a messy CSV and data someone can actually trust. I use Python and SQL to explore data quality, build useful workflows, and understand what makes pipelines dependable.</p>
+          <p>I like figuring out what happens between a messy CSV and data someone can actually trust. I use Python and SQL to build reliable data workflows, work with ETL/ELT pipelines, improve data quality, and turn raw information into something structured, usable, and ready for the next system or decision, usually while drinking unreasonable amounts of water and consuming an unfathomable amount of information. (data center? MEEEE!!!!)</p>
         </div>
 
         <div className={`device-scene ${isBusy || modal ? "is-paused" : ""}`} ref={sceneRef}>
