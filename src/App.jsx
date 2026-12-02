@@ -162,8 +162,21 @@ function SkillsContent() {
 function EducationContent() {
   return <div className="content-page education-page">
     <SectionIntro eyebrow="EDUCATION / 06" title="the academic" highlight="lore" body="My BCA and analytics diplomas have built my base in programming, databases, and working with data. The results here reflect the effort I’ve put into that foundation." />
-    <div className="education-stack"><p className="eyebrow">EDUCATION</p>{education.map((school) => <div key={school.school} className="school-block"><h3>{school.school}</h3>{school.items.map((item) => <div className="education-line" key={item.name}><span>{item.name}<small>{item.description}</small></span><strong>{item.meta}</strong></div>)})}
-      <p className="eyebrow certification-eyebrow">CERTIFICATIONS & TRAINING</p><ul className="cert-list">{certifications.map((cert) => <li key={cert}>{cert}</li>)}</ul>
+    <div className="education-stack">
+      <p className="eyebrow">EDUCATION</p>
+      {education.map((school) => (
+        <div key={school.school} className="school-block">
+          <h3>{school.school}</h3>
+          {school.items.map((item) => (
+            <div className="education-line" key={item.name}>
+              <span>{item.name}<small>{item.description}</small></span>
+              <strong>{item.meta}</strong>
+            </div>
+          ))}
+        </div>
+      )}
+      <p className="eyebrow certification-eyebrow">CERTIFICATIONS & TRAINING</p>
+      <ul className="cert-list">{certifications.map((cert) => <li key={cert}>{cert}</li>)}</ul>
     </div>
   </div>;
 }
@@ -193,27 +206,42 @@ const sectionTitles = {
 function SectionDialog({ section, onClose }) {
   const closeRef = useRef(null);
   const priorFocus = useRef(null);
+
   useEffect(() => {
     priorFocus.current = document.activeElement;
     closeRef.current?.focus();
+
     const onKeyDown = (event) => {
       if (event.key === "Escape") {
         event.preventDefault();
         onClose();
       }
+
       if (event.key === "Tab") {
         const dialog = document.querySelector(".section-dialog-panel");
         if (!dialog) return;
-        const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')].filter((element) => element.offsetParent !== null);
+
+        const focusable = [...dialog.querySelectorAll('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')]
+          .filter((element) => element.offsetParent !== null);
+
         if (!focusable.length) return;
+
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
-        if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last.focus(); }
-        else if (!event.shiftKey && document.activeElement === last) { event.preventDefault(); first.focus(); }
+
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
+
     document.addEventListener("keydown", onKeyDown);
     document.body.classList.add("dialog-open");
+
     return () => {
       document.removeEventListener("keydown", onKeyDown);
       document.body.classList.remove("dialog-open");
@@ -259,35 +287,52 @@ function App() {
 
   const typeScreen = useCallback((title, description) => {
     if (lastScreenRequest.current.title === title && lastScreenRequest.current.description === description) return;
+
     lastScreenRequest.current = { title, description };
     clearTyping();
+
     if (restoreTimer.current) window.clearTimeout(restoreTimer.current);
+
     setScreenTitleTarget(title);
     setScreenDescription(description);
+
     const reduceMotion = typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
     if (reduceMotion) {
       setScreenTitle(title);
       setScreenStatus("READY");
       return;
     }
+
     setScreenTitle("");
     setScreenStatus("TYPING");
+
     let index = 0;
+
     const tick = () => {
       index += 1;
       setScreenTitle(title.slice(0, index));
-      if (index < title.length) typingTimers.current.push(window.setTimeout(tick, 78));
-      else setScreenStatus("READY");
+
+      if (index < title.length) {
+        typingTimers.current.push(window.setTimeout(tick, 78));
+      } else {
+        setScreenStatus("READY");
+      }
     };
+
     typingTimers.current.push(window.setTimeout(tick, 350));
   }, [clearTyping]);
 
   useEffect(() => {
     typeScreen(WELCOME_TITLE, WELCOME_DESC);
+
     return () => {
       clearTyping();
       lastScreenRequest.current = { title: "", description: "" };
-      if (restoreTimer.current) window.clearTimeout(restoreTimer.current);
+
+      if (restoreTimer.current) {
+        window.clearTimeout(restoreTimer.current);
+      }
     };
   }, [typeScreen, clearTyping]);
 
@@ -296,7 +341,9 @@ function App() {
       const keyInteraction = Boolean(document.querySelector(".key-face:hover, .key-face:focus"));
       setIsBusy(document.hidden || Boolean(modal) || keyInteraction);
     };
+
     document.addEventListener("visibilitychange", onVisibilityChange);
+
     return () => document.removeEventListener("visibilitychange", onVisibilityChange);
   }, [modal]);
 
@@ -309,10 +356,14 @@ function App() {
   const restoreWelcome = useCallback((element) => {
     if (element && element.matches?.(":focus")) return;
     if (modal) return;
+
     if (restoreTimer.current) window.clearTimeout(restoreTimer.current);
+
     restoreTimer.current = window.setTimeout(() => {
       if (document.querySelector(".section-dialog-panel")) return;
+
       const focusedKey = sceneRef.current?.querySelector(".key-face:focus");
+
       if (!focusedKey) {
         setIsBusy(false);
         typeScreen(WELCOME_TITLE, WELCOME_DESC);
@@ -322,6 +373,7 @@ function App() {
 
   const openSection = useCallback((section) => {
     if (restoreTimer.current) window.clearTimeout(restoreTimer.current);
+
     clearTyping();
     lastScreenRequest.current = { title: "", description: "" };
     setScreenStatus("READY");
@@ -358,34 +410,92 @@ function App() {
 
         <div className={`device-scene ${isBusy || modal ? "is-paused" : ""}`} ref={sceneRef}>
           <img className="device-artwork" src="/device-reference.png" alt="A graphite mechanical console with an inset screen and eleven recessed switch openings" fetchPriority="high" />
+
           <div className="terminal-screen" aria-label={`Console screen. ${screenTitle || "Loading title"}. ${screenDescription}`}>
-            <div className="terminal-meta"><span>REVA / DATA SYSTEMS INDEX</span><span className="terminal-status"><i />{screenStatus}</span></div>
-            <h2 aria-label={screenTitle || WELCOME_TITLE} className="terminal-title" style={{ "--title-length": Math.max(screenTitleTarget.length + 1, 1) }}><span>{screenTitle}</span><span className="terminal-caret" aria-hidden="true" /></h2>
+            <div className="terminal-meta">
+              <span>REVA / DATA SYSTEMS INDEX</span>
+              <span className="terminal-status"><i />{screenStatus}</span>
+            </div>
+
+            <h2 aria-label={screenTitle || WELCOME_TITLE} className="terminal-title" style={{ "--title-length": Math.max(screenTitleTarget.length + 1, 1) }}>
+              <span>{screenTitle}</span>
+              <span className="terminal-caret" aria-hidden="true" />
+            </h2>
+
             <p className="terminal-description">{screenDescription}</p>
             <span className="terminal-corner" aria-hidden="true">SYS.01</span>
           </div>
-          {keyItems.map((item, index) => <DeviceKey key={item.id} item={item} index={index} onPreview={previewKey} onLeave={restoreWelcome} onOpen={openSection} />)}
-          <div className="key-position key-position-contact-bar" style={{ "--x": "73.893%", "--y": "72.754%", "--w": "24.349%", "--h": "10.938%", "--wave-delay": "850ms" }}>
-            <a className="key-face cap-contact" href={`mailto:${profile.email}`} aria-label={`Email Reva at ${profile.email}`} onPointerEnter={() => previewKey({ title: "Let's talk", description: `Send a note to ${profile.email}` })} onPointerLeave={(event) => restoreWelcome(event.currentTarget)} onFocus={() => previewKey({ title: "Let's talk", description: `Send a note to ${profile.email}` })} onBlur={(event) => restoreWelcome(event.currentTarget)}>
-              <span className="contact-return" aria-hidden="true">↵</span><span className="contact-key-text">LET'S TALK</span><Arrow />
+
+          {keyItems.map((item, index) => (
+            <DeviceKey
+              key={item.id}
+              item={item}
+              index={index}
+              onPreview={previewKey}
+              onLeave={restoreWelcome}
+              onOpen={openSection}
+            />
+          ))}
+
+          <div
+            className="key-position key-position-contact-bar"
+            style={{ "--x": "73.893%", "--y": "72.754%", "--w": "24.349%", "--h": "10.938%", "--wave-delay": "850ms" }}
+          >
+            <a
+              className="key-face cap-contact"
+              href={`mailto:${profile.email}`}
+              aria-label={`Email Reva at ${profile.email}`}
+              onPointerEnter={() => previewKey({ title: "Let's talk", description: `Send a note to ${profile.email}` })}
+              onPointerLeave={(event) => restoreWelcome(event.currentTarget)}
+              onFocus={() => previewKey({ title: "Let's talk", description: `Send a note to ${profile.email}` })}
+              onBlur={(event) => restoreWelcome(event.currentTarget)}
+            >
+              <span className="contact-return" aria-hidden="true">↵</span>
+              <span className="contact-key-text">LET'S TALK</span>
+              <Arrow />
             </a>
           </div>
         </div>
-
       </section>
 
       <section className="hello-section" id="contact">
-        <div className="hello-title"><p className="eyebrow">CONTACT / OPEN TO OPPORTUNITIES</p><h2>Got a role, a project,<br /><span>or a data problem?</span></h2></div>
+        <div className="hello-title">
+          <p className="eyebrow">CONTACT / OPEN TO OPPORTUNITIES</p>
+          <h2>Got a role, a project,<br /><span>or a data problem?</span></h2>
+        </div>
+
         <div className="hello-details">
           <p>I’m looking for an entry-level Data Engineering role where I can put Python, SQL, and data-quality skills to work while learning how reliable pipelines are built in practice. Have an opening, a project, or an idea worth talking through? Send me a note.</p>
-          <a className="email-link" href={`mailto:${profile.email}`}>{profile.email} <Arrow /></a>
+
+          <a className="email-link" href={`mailto:${profile.email}`}>
+            {profile.email} <Arrow />
+          </a>
+
           <div className="contact-details-list">
             <span className="contact-detail-label">LINKEDIN</span>
-            <a href={profile.linkedin} target="_blank" rel="noreferrer">{profile.linkedinDisplay} <Arrow /></a>
+            <a href={profile.linkedin} target="_blank" rel="noreferrer">
+              {profile.linkedinDisplay} <Arrow />
+            </a>
+
             <span className="contact-detail-label">PHONE</span>
-            <a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>{profile.phone}</a>
+            <a href={`tel:${profile.phone.replace(/[^+\d]/g, "")}`}>
+              {profile.phone}
+            </a>
           </div>
-          <div className="resume-actions"><a className="resume-view" href={profile.resumeUrl} target="_blank" rel="noreferrer">View resume <Arrow /></a><a className="resume-download" href={profile.resumeUrl} download="Reva_Saxena_Resume.pdf"><span aria-hidden="true">↓</span> Download PDF</a><a className="resume-download" href="/Reva_Saxena_Resume.docx" download="Reva_Saxena_Resume.docx"><span aria-hidden="true">↓</span> Download DOCX</a></div>
+
+          <div className="resume-actions">
+            <a className="resume-view" href={profile.resumeUrl} target="_blank" rel="noreferrer">
+              View resume <Arrow />
+            </a>
+
+            <a className="resume-download" href={profile.resumeUrl} download="Reva_Saxena_Resume.pdf">
+              <span aria-hidden="true">↓</span> Download PDF
+            </a>
+
+            <a className="resume-download" href="/Reva_Saxena_Resume.docx" download="Reva_Saxena_Resume.docx">
+              <span aria-hidden="true">↓</span> Download DOCX
+            </a>
+          </div>
         </div>
       </section>
     </main>
