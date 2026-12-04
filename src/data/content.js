@@ -16,41 +16,130 @@ export const profile = {
     "Outside the terminal, I'm usually following a new idea, building something to see whether I can make it work, or debugging a small issue that has somehow become personal.",
     "Right now, I'm learning the engineering behind dependable data systems and putting that learning into projects."
   ],
-  techStack: ["Python", "SQL", "ETL/ELT concepts", "Data quality", "Pandas", "Apache Spark", "OCI", "Docker"]
+  techStack: [
+    "Python",
+    "SQL",
+    "ETL/ELT",
+    "Data Pipelines",
+    "Data Quality",
+    "Pandas",
+    "Apache Spark",
+    "Oracle Cloud Infrastructure",
+    "Docker",
+    "Git"
+  ]
 };
 
 export const skillGroups = [
   {
-    title: "Working with data",
-    skills: ["ETL/ELT Concepts", "Data Pipelines", "Data Extraction", "Data Transformation", "Data Validation", "Data Quality Checks", "Data Cleaning", "Structured Data", "CSV Ingestion", "Schema Checks", "Data Profiling", "Repeatable Transformations"]
+    title: "Data Engineering & Data Management",
+    skills: [
+      "ETL/ELT Concepts",
+      "Data Pipelines",
+      "Data Extraction",
+      "Data Transformation",
+      "Data Ingestion",
+      "Data Validation",
+      "Data Quality Checks",
+      "Data Cleaning",
+      "CSV Ingestion",
+      "Structured Data",
+      "Schema Validation",
+      "Data Profiling",
+      "Repeatable Transformations",
+      "Data Documentation"
+    ]
   },
   {
-    title: "Programming & querying",
-    skills: ["Python", "SQL", "SQL Joins", "Multi-table Queries", "Filtering & Aggregation", "Relational Data Concepts", "Java", "C", "JavaScript", "R", "Scala"]
+    title: "Programming & Querying",
+    skills: [
+      "Python",
+      "SQL",
+      "Java",
+      "C",
+      "JavaScript",
+      "R",
+      "Scala",
+      "SQL Joins",
+      "Multi-table Queries",
+      "Filtering & Aggregation",
+      "Relational Data Concepts"
+    ]
   },
   {
-    title: "Data processing & analytics",
-    skills: ["Pandas", "NumPy", "EDA", "Statistical Analysis", "Anomaly Detection", "Scikit-learn", "Predictive Modeling", "Feature Engineering"]
+    title: "Data Processing & Analytics",
+    skills: [
+      "Pandas",
+      "NumPy",
+      "Exploratory Data Analysis (EDA)",
+      "Statistical Analysis",
+      "Anomaly Detection",
+      "Scikit-learn",
+      "Predictive Modeling",
+      "Feature Engineering"
+    ]
   },
   {
-    title: "Big data & cloud",
-    skills: ["Apache Spark", "Big Data Fundamentals", "Oracle Cloud Infrastructure (OCI)", "Cloud Computing Concepts", "Distributed Data Processing Fundamentals"]
+    title: "Big Data & Cloud Technologies",
+    skills: [
+      "Apache Spark",
+      "Big Data Fundamentals",
+      "Distributed Data Processing",
+      "Oracle Cloud Infrastructure (OCI)",
+      "Cloud Computing Concepts"
+    ]
   },
   {
-    title: "What I’m learning next",
-    skills: ["Batch-processing concepts", "Data warehouse fundamentals", "Workflow orchestration concepts", "Schema and metadata basics", "SQL query optimisation fundamentals", "Partitioning and file-format concepts"]
+    title: "Business Intelligence & Visualization",
+    skills: [
+      "Power BI",
+      "Tableau",
+      "Plotly",
+      "Microsoft Excel",
+      "PivotTables",
+      "VLOOKUP",
+      "Excel Macros",
+      "Dashboard Development",
+      "Data Visualization"
+    ]
   },
   {
-    title: "BI & visualization",
-    skills: ["Power BI", "Tableau", "Plotly", "Excel", "PivotTables", "VLOOKUP", "Macros", "Dashboards"]
+    title: "Automation & Software Development",
+    skills: [
+      "Web Scraping",
+      "Workflow Automation",
+      "Input Validation",
+      "Flask",
+      "React",
+      "Git & GitHub",
+      "Docker",
+      "Postman",
+      "Jupyter Notebook",
+      "Anaconda",
+      "Visual Studio Code"
+    ]
   },
   {
-    title: "Automation & development",
-    skills: ["Web Scraping", "Workflow Automation", "Input Validation", "Flask", "React", "Git", "Docker", "Postman", "Jupyter Notebook", "Anaconda", "VS Code"]
+    title: "Currently Building Depth",
+    skills: [
+      "Batch Processing",
+      "Data Warehouse Fundamentals",
+      "Workflow Orchestration",
+      "Schema & Metadata Management",
+      "SQL Query Optimization",
+      "Data Partitioning",
+      "Columnar File Formats"
+    ]
   },
   {
-    title: "Professional toolkit",
-    skills: ["Problem Solving", "Data Documentation", "Stakeholder Communication", "Agile/Scrum Basics"]
+    title: "Professional & Collaboration Skills",
+    skills: [
+      "Problem Solving",
+      "Technical Documentation",
+      "Stakeholder Communication",
+      "Analytical Thinking",
+      "Agile & Scrum Fundamentals"
+    ]
   }
 ];
 
@@ -183,8 +272,8 @@ export const achievements = [
     date: "January 2026",
     issuer: "IIIM, Jaipur",
     desc: "Took first place in an inter-institute web competition at Mosaic Montage, putting practical web development and problem-solving to work under time pressure."
-  },
- ];
+  }
+];
 
 export const leadership = [
   {
@@ -217,9 +306,21 @@ export const education = [
   {
     school: "IIS (Deemed to be University), Jaipur",
     items: [
-      { name: "Bachelor of Computer Applications (BCA)", meta: "CGPA 9.7/10 · Expected May 2027", description: "Building a strong computing foundation across programming, databases, data structures, systems, and software development." },
-      { name: "Advanced Diploma in Data Analytics", meta: "CGPA 9.8/10 · May 2026", description: "More hands-on practice with Python analysis, data preparation, visualisation, and turning results into clear takeaways." },
-      { name: "Diploma in Data Analytics", meta: "CGPA 10/10 · May 2025", description: "Built the analytics basics: prepare the data, look for what matters, and present the findings clearly." }
+      {
+        name: "Bachelor of Computer Applications (BCA)",
+        meta: "CGPA 9.7/10 · Expected May 2027",
+        description: "Building a strong computing foundation across programming, databases, data structures, systems, and software development."
+      },
+      {
+        name: "Advanced Diploma in Data Analytics",
+        meta: "CGPA 9.8/10 · May 2026",
+        description: "More hands-on practice with Python analysis, data preparation, visualisation, and turning results into clear takeaways."
+      },
+      {
+        name: "Diploma in Data Analytics",
+        meta: "CGPA 10/10 · May 2025",
+        description: "Built the analytics basics: prepare the data, look for what matters, and present the findings clearly."
+      }
     ]
   }
 ];
