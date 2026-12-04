@@ -120,7 +120,7 @@ export const skillGroups = [
     ]
   },
   {
-    title: "Currently Building Depth",
+    title: "Data Infrastructure & Processing",
     skills: [
       "Batch Processing",
       "Data Warehouse Fundamentals",
